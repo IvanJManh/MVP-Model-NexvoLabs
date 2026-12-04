@@ -482,33 +482,33 @@ export default function DemoPage() {
     !assistantId.includes("your-vapi-assistant-id");
 
   return (
-    <main className="min-h-screen bg-slate-950 text-slate-100 pb-16">
+    <main className="min-h-screen bg-[#F4F7FB] text-[#0F172A] pb-16">
       {/* Top Header / Navigation */}
-      <header className="border-b border-slate-800/80 bg-slate-900/60 backdrop-blur-md sticky top-0 z-50 px-6 py-4">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+      <header className="border-b border-[#1E3A5F] bg-[#0B1D39] sticky top-0 z-50 px-6 py-3.5 shadow-sm">
+        <div className="max-w-[1200px] mx-auto flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center space-x-3">
-            <div className="h-10 w-10 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-500 to-sky-400 flex items-center justify-center shadow-lg shadow-blue-500/25">
-              <Sparkles className="h-5 w-5 text-white" />
+            <div className="h-9 w-9 rounded-[10px] bg-[#1E3A8A] border border-[#3B82F6]/40 flex items-center justify-center shadow-sm">
+              <Sparkles className="h-4 w-4 text-blue-100" />
             </div>
             <div>
               <div className="flex items-center space-x-2">
-                <h1 className="text-lg font-bold tracking-tight text-white">
+                <h1 className="text-base font-semibold tracking-[-0.02em] text-white">
                   Founder 2
                 </h1>
-                <span className="px-2 py-0.5 text-xs font-semibold rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30">
+                <span className="px-2 py-0.5 text-[11px] font-medium rounded-full bg-[#162D54] text-blue-200 border border-[#2B4C80]">
                   Field Sales Portal
                 </span>
               </div>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-slate-300">
                 Autonomous Hospitality Voice AI Demo Platform
               </p>
             </div>
           </div>
 
           <div className="flex items-center space-x-3">
-            <div className="flex items-center px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/60 text-xs">
-              <span className="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse mr-2" />
-              <span className="text-slate-300 font-medium">
+            <div className="inline-flex items-center px-3 py-1.5 rounded-full bg-[#0F294A] border border-[#2B4C80] text-xs font-medium text-blue-100">
+              <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse mr-2" />
+              <span>
                 Deepgram Nova-3 Multi &bull; GPT-4o-mini &bull; ElevenLabs Sarah
               </span>
             </div>
@@ -517,18 +517,18 @@ export default function DemoPage() {
       </header>
 
       {/* Main Container */}
-      <div className="max-w-7xl mx-auto px-6 pt-8">
+      <div className="max-w-[1200px] mx-auto px-6 pt-6">
         {/* Credentials Banner / Notice */}
         {!isConfigured && (
-          <div className="mb-8 p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-start gap-3">
-            <AlertCircle className="h-5 w-5 text-amber-400 mt-0.5 flex-shrink-0" />
+          <div className="mb-6 p-4 rounded-[12px] bg-amber-50 border border-amber-200 flex items-start gap-3">
+            <AlertCircle className="h-5 w-5 text-amber-600 mt-0.5 flex-shrink-0" />
             <div className="text-sm">
-              <h4 className="font-semibold text-amber-200">
+              <h4 className="font-semibold tracking-[-0.01em] text-amber-900">
                 Credentials Setup Reminder
               </h4>
-              <p className="text-amber-300/80 mt-0.5">
+              <p className="text-amber-800/90 mt-0.5">
                 Ensure your credentials are added to{" "}
-                <code className="bg-amber-950/80 px-1.5 py-0.5 rounded text-amber-200 font-mono text-xs">
+                <code className="bg-amber-100 px-1.5 py-0.5 rounded text-amber-900 font-mono text-xs border border-amber-200">
                   .env.local
                 </code>{" "}
                 (VAPI_API_KEY, NEXT_PUBLIC_VAPI_PUBLIC_KEY,
@@ -539,83 +539,83 @@ export default function DemoPage() {
           </div>
         )}
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Left Column: Prospect Customizer & Inbound Telephony */}
           <div className="lg:col-span-5 space-y-6">
             {/* Prospect Configuration Card */}
-            <div className="rounded-2xl bg-slate-900/90 border border-slate-800 p-6 shadow-xl relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500/5 rounded-full blur-2xl pointer-events-none" />
-
+            <div className="rounded-[12px] bg-white border border-[#E2E8F0] border-t-2 border-t-[#0B1D39] p-6 shadow-[0_1px_3px_rgba(11,29,57,0.06)]">
               <div className="flex items-center justify-between mb-5">
                 <div className="flex items-center space-x-2">
-                  <Building2 className="h-5 w-5 text-blue-400" />
-                  <h3 className="font-semibold text-white">
+                  <div className="p-1.5 rounded-[7px] bg-[#EFF6FF] text-[#0F294A] border border-[#DBEAFE]">
+                    <Building2 className="h-4 w-4" />
+                  </div>
+                  <h3 className="text-sm font-semibold tracking-[-0.02em] text-[#0F172A]">
                     Prospect Customizer
                   </h3>
                 </div>
-                <span className="text-xs text-slate-400 font-mono">
+                <span className="text-[11px] text-[#0F294A] font-mono bg-[#EFF6FF] border border-[#BFDBFE] px-2 py-0.5 rounded-md font-medium">
                   Live Injection
                 </span>
               </div>
 
               <div className="space-y-4">
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                  <label className="block text-xs font-medium text-[#475569] mb-1.5">
                     Business Name
                   </label>
                   <div className="relative">
-                    <Building2 className="absolute left-3.5 top-3 h-4 w-4 text-slate-500" />
+                    <Building2 className="absolute left-3 top-2.5 h-4 w-4 text-[#64748B]" />
                     <input
                       type="text"
                       value={businessName}
                       onChange={(e) => setBusinessName(e.target.value)}
                       placeholder="e.g. Grand Hotel Galle"
-                      className="w-full bg-slate-950/80 border border-slate-800 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500 transition-colors"
+                      className="w-full bg-white border border-[#CBD5E1] rounded-[8px] pl-9 pr-3.5 py-2 text-sm text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#0F294A] focus:ring-2 focus:ring-[#0F294A]/15 transition-all duration-150"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                  <label className="block text-xs font-medium text-[#475569] mb-1.5">
                     Featured Service / Room
                   </label>
                   <div className="relative">
-                    <BedDouble className="absolute left-3.5 top-3 h-4 w-4 text-slate-500" />
+                    <BedDouble className="absolute left-3 top-2.5 h-4 w-4 text-[#64748B]" />
                     <input
                       type="text"
                       value={featuredService}
                       onChange={(e) => setFeaturedService(e.target.value)}
                       placeholder="e.g. Deluxe Ocean Suite"
-                      className="w-full bg-slate-950/80 border border-slate-800 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500 transition-colors"
+                      className="w-full bg-white border border-[#CBD5E1] rounded-[8px] pl-9 pr-3.5 py-2 text-sm text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#0F294A] focus:ring-2 focus:ring-[#0F294A]/15 transition-all duration-150"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                  <label className="block text-xs font-medium text-[#475569] mb-1.5">
                     Nightly Rate (USD)
                   </label>
                   <div className="relative">
-                    <DollarSign className="absolute left-3.5 top-3 h-4 w-4 text-slate-500" />
+                    <DollarSign className="absolute left-3 top-2.5 h-4 w-4 text-[#64748B]" />
                     <input
                       type="text"
                       value={nightlyRate}
                       onChange={(e) => setNightlyRate(e.target.value)}
                       placeholder="e.g. 180"
-                      className="w-full bg-slate-950/80 border border-slate-800 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500 transition-colors"
+                      className="w-full bg-white border border-[#CBD5E1] rounded-[8px] pl-9 pr-3.5 py-2 text-sm text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#0F294A] focus:ring-2 focus:ring-[#0F294A]/15 transition-all duration-150"
                     />
                   </div>
                 </div>
 
                 {/* Supported Languages Multilingual Selector */}
                 <div>
-                  <div className="flex items-center justify-between mb-1.5">
-                    <label className="text-xs font-medium text-slate-300 flex items-center gap-1.5">
-                      <Languages className="h-3.5 w-3.5 text-blue-400" />
+                  <div className="flex items-center justify-between mb-2">
+                    <label className="text-xs font-medium text-[#475569] flex items-center gap-1.5">
+                      <Languages className="h-3.5 w-3.5 text-[#0F294A]" />
                       Supported Languages
                     </label>
-                    <span className="text-[10px] text-emerald-400 font-mono font-medium flex items-center gap-1">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                    <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#ECFDF5] border border-[#D1FAE5] text-[11px] text-[#047857] font-mono font-medium">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#10B981]" />
                       Turn-1 Auto-Detect
                     </span>
                   </div>
@@ -632,22 +632,28 @@ export default function DemoPage() {
                           key={lang.id}
                           type="button"
                           onClick={() => toggleLanguage(lang.id)}
-                          className={`flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium border transition-all ${
+                          className={`flex items-center justify-between px-3 py-2 rounded-[8px] text-xs font-medium border transition-all duration-150 ${
                             isSelected
-                              ? "bg-blue-600/20 border-blue-500/60 text-white shadow-sm shadow-blue-500/10"
-                              : "bg-slate-950/60 border-slate-800 text-slate-400 hover:border-slate-700 hover:text-slate-300"
+                              ? "bg-[#EFF6FF] border-[#1E3A8A] text-[#0B1D39] ring-1 ring-[#1E3A8A]/15 shadow-[0_1px_2px_rgba(11,29,57,0.06)]"
+                              : "bg-[#F8FAFC] border-[#E2E8F0] text-[#64748B] hover:border-[#CBD5E1] hover:text-[#0F172A]"
                           }`}
                         >
                           <span className="flex items-center gap-1.5">
                             <span className="text-sm">{lang.flag}</span>
                             <span>{lang.label}</span>
                           </span>
-                          <span className="text-[10px] opacity-70 font-mono">{lang.native}</span>
+                          <span
+                            className={`text-[10px] font-mono ${
+                              isSelected ? "text-[#1E3A8A] font-medium" : "text-[#94A3B8]"
+                            }`}
+                          >
+                            {lang.native}
+                          </span>
                         </button>
                       );
                     })}
                   </div>
-                  <p className="text-[10px] text-slate-400 mt-1.5">
+                  <p className="text-[11px] text-[#64748B] mt-2 leading-relaxed">
                     Sarah asks the caller&apos;s preferred language in her opening greeting and speaks fluent English, French, German, or Russian.
                   </p>
                 </div>
@@ -655,7 +661,7 @@ export default function DemoPage() {
                 <button
                   onClick={handleSyncPrompt}
                   disabled={isSyncing}
-                  className="w-full mt-2 flex items-center justify-center space-x-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-medium py-3 px-4 rounded-xl shadow-lg shadow-blue-600/20 active:scale-[0.99] transition-all disabled:opacity-50"
+                  className="w-full mt-2 flex items-center justify-center space-x-2 bg-[#0F294A] hover:bg-[#163A66] text-white text-sm font-medium py-2.5 px-4 rounded-[8px] shadow-sm active:scale-[0.99] transition-all duration-150 disabled:opacity-50"
                 >
                   <RefreshCw
                     className={`h-4 w-4 ${isSyncing ? "animate-spin" : ""}`}
@@ -667,10 +673,10 @@ export default function DemoPage() {
 
                 {syncStatus.message && (
                   <div
-                    className={`p-3 rounded-xl text-xs flex items-start gap-2 ${
+                    className={`p-3 rounded-[8px] text-xs flex items-start gap-2 ${
                       syncStatus.type === "success"
-                        ? "bg-emerald-500/10 border border-emerald-500/30 text-emerald-300"
-                        : "bg-rose-500/10 border border-rose-500/30 text-rose-300"
+                        ? "bg-[#ECFDF5] border border-[#D1FAE5] text-[#047857]"
+                        : "bg-rose-50 border border-rose-200 text-rose-700"
                     }`}
                   >
                     {syncStatus.type === "success" ? (
@@ -685,39 +691,39 @@ export default function DemoPage() {
             </div>
 
             {/* Inbound Telephony Card */}
-            <div className="rounded-2xl bg-gradient-to-br from-indigo-950/40 via-slate-900/90 to-slate-900 border border-indigo-900/50 p-6 shadow-xl relative">
+            <div className="rounded-[12px] bg-white border border-[#E2E8F0] border-t-2 border-t-[#1E3A8A] p-6 shadow-[0_1px_3px_rgba(11,29,57,0.06)]">
               <div className="flex items-center justify-between mb-4">
-                <div className="flex items-center space-x-2">
-                  <div className="p-2 rounded-lg bg-indigo-500/20 text-indigo-400">
+                <div className="flex items-center space-x-2.5">
+                  <div className="p-2 rounded-[8px] bg-[#0B1D39] text-blue-100 border border-[#1E3A5F]">
                     <Radio className="h-4 w-4" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-white">
+                    <h3 className="text-sm font-semibold tracking-[-0.02em] text-[#0F172A]">
                       Inbound Cellular Line
                     </h3>
-                    <p className="text-xs text-slate-400">
+                    <p className="text-xs text-[#64748B]">
                       Direct Cellular PSTN Trunk
                     </p>
                   </div>
                 </div>
-                <span className="flex h-2.5 w-2.5 relative">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#ECFDF5] border border-[#D1FAE5] text-[11px] font-medium text-[#047857]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse" />
+                  Live
                 </span>
               </div>
 
-              <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-4 flex items-center justify-between mb-3">
+              <div className="bg-[#0B1D39] border border-[#1E3A5F] rounded-[10px] p-4 flex items-center justify-between mb-4 shadow-sm">
                 <div>
-                  <span className="text-[10px] uppercase font-bold text-slate-500 tracking-wider block">
+                  <span className="text-[10px] uppercase font-semibold text-blue-200/80 tracking-wider block mb-0.5">
                     Assigned Telephone Number
                   </span>
-                  <span className="text-xl font-mono font-bold text-indigo-300">
+                  <span className="text-lg font-mono font-semibold text-white tracking-tight">
                     {demoPhoneNumber}
                   </span>
                 </div>
                 <button
                   onClick={handleCopyPhone}
-                  className="p-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors"
+                  className="p-2 rounded-[8px] bg-[#162D54] border border-[#2B4C80] hover:bg-[#1E3A6A] text-blue-100 hover:text-white transition-all duration-150"
                   title="Copy Phone Number"
                 >
                   {copiedPhone ? (
@@ -729,42 +735,42 @@ export default function DemoPage() {
               </div>
 
               {/* Scannable Mobile QR Code */}
-              <div className="mb-4 p-4 rounded-xl bg-slate-950/90 border border-indigo-900/60 flex flex-col sm:flex-row items-center gap-4">
-                <div className="bg-white p-2.5 rounded-xl shadow-lg shadow-black/50 flex-shrink-0">
+              <div className="mb-4 p-4 rounded-[8px] bg-[#F4F7FB] border border-[#DBEAFE] flex flex-col sm:flex-row items-center gap-4">
+                <div className="bg-white p-2 rounded-[8px] border border-[#CBD5E1] shadow-[0_1px_2px_rgba(11,29,57,0.06)] flex-shrink-0">
                   <QRCodeSVG
                     value={`tel:${demoPhoneNumber}`}
-                    size={105}
+                    size={100}
                     level="H"
                     includeMargin={false}
                   />
                 </div>
                 <div className="text-left space-y-1">
-                  <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                  <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#0F294A] text-blue-100">
                     <QrCode className="h-3 w-3" />
                     Instant Prospect Mobile Scan
                   </span>
-                  <h4 className="text-sm font-semibold text-white">
+                  <h4 className="text-sm font-semibold tracking-[-0.01em] text-[#0F172A]">
                     Scan with Mobile Camera
                   </h4>
-                  <p className="text-xs text-slate-400 leading-relaxed">
+                  <p className="text-xs text-[#64748B] leading-relaxed">
                     Point your phone camera to dial {demoPhoneNumber} instantly and test Sarah live over cellular voice.
                   </p>
                 </div>
               </div>
 
-              <div className="space-y-2 text-xs text-slate-400">
+              <div className="space-y-2 text-xs text-[#64748B]">
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-indigo-400 flex-shrink-0" />
+                  <CheckCircle2 className="h-3.5 w-3.5 text-[#1E3A8A] flex-shrink-0" />
                   <span>Call from your cell phone, Skype, or Viber Out</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-indigo-400 flex-shrink-0" />
+                  <CheckCircle2 className="h-3.5 w-3.5 text-[#1E3A8A] flex-shrink-0" />
                   <span>
                     Auto-routes to the live AI Concierge for {businessName}
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-indigo-400 flex-shrink-0" />
+                  <CheckCircle2 className="h-3.5 w-3.5 text-[#1E3A8A] flex-shrink-0" />
                   <span>
                     Ask: &quot;Is the {featuredService} available next
                     weekend?&quot;
@@ -778,21 +784,21 @@ export default function DemoPage() {
               <button
                 type="button"
                 onClick={() => setShowAdvancedSettings(!showAdvancedSettings)}
-                className="text-xs text-slate-500 hover:text-slate-400 flex items-center gap-1.5 transition-colors px-1 py-1 rounded"
+                className="text-xs text-[#64748B] hover:text-[#0F294A] flex items-center gap-1.5 transition-all duration-150 px-1 py-1 rounded"
               >
                 <Sliders className="h-3.5 w-3.5" />
                 <span>{showAdvancedSettings ? "Hide Advanced Settings" : "Advanced Settings"}</span>
               </button>
 
               {showAdvancedSettings && (
-                <div className="mt-2.5 rounded-2xl bg-slate-900/60 border border-slate-800/80 p-5 space-y-3 text-xs animate-in fade-in duration-200">
+                <div className="mt-2.5 rounded-[12px] bg-white border border-[#E2E8F0] shadow-[0_1px_3px_rgba(11,29,57,0.06)] p-5 space-y-3 text-xs">
                   <div className="flex items-center justify-between mb-1">
-                    <h4 className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">
+                    <h4 className="text-[10px] font-semibold text-[#0F294A] uppercase tracking-wider">
                       Developer Credentials Override
                     </h4>
                   </div>
                   <div>
-                    <label className="text-slate-400 block mb-1">
+                    <label className="text-[#475569] block mb-1">
                       NEXT_PUBLIC_VAPI_PUBLIC_KEY
                     </label>
                     <input
@@ -800,11 +806,11 @@ export default function DemoPage() {
                       value={publicKey}
                       onChange={(e) => setPublicKey(e.target.value)}
                       placeholder="Enter Vapi Public Key"
-                      className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-1.5 text-slate-200 font-mono text-xs focus:outline-none focus:border-blue-500"
+                      className="w-full bg-white border border-[#CBD5E1] rounded-[8px] px-3 py-1.5 text-[#0F172A] placeholder:text-[#94A3B8] font-mono text-xs focus:outline-none focus:border-[#0F294A] focus:ring-2 focus:ring-[#0F294A]/15 transition-all duration-150"
                     />
                   </div>
                   <div>
-                    <label className="text-slate-400 block mb-1">
+                    <label className="text-[#475569] block mb-1">
                       NEXT_PUBLIC_VAPI_ASSISTANT_ID
                     </label>
                     <input
@@ -812,7 +818,7 @@ export default function DemoPage() {
                       value={assistantId}
                       onChange={(e) => setAssistantId(e.target.value)}
                       placeholder="Enter Vapi Assistant ID"
-                      className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-1.5 text-slate-200 font-mono text-xs focus:outline-none focus:border-blue-500"
+                      className="w-full bg-white border border-[#CBD5E1] rounded-[8px] px-3 py-1.5 text-[#0F172A] placeholder:text-[#94A3B8] font-mono text-xs focus:outline-none focus:border-[#0F294A] focus:ring-2 focus:ring-[#0F294A]/15 transition-all duration-150"
                     />
                   </div>
                 </div>
@@ -823,61 +829,73 @@ export default function DemoPage() {
           {/* Right Column: Web Call Console & Real-Time Transcript */}
           <div className="lg:col-span-7 flex flex-col space-y-6">
             {/* Live Web Call Console */}
-            <div className="rounded-2xl bg-slate-900/90 border border-slate-800 p-6 shadow-xl relative">
-              <div className="flex items-center justify-between mb-6">
+            <div className="rounded-[12px] bg-white border border-[#E2E8F0] border-t-2 border-t-[#0B1D39] p-6 shadow-[0_1px_3px_rgba(11,29,57,0.06)]">
+              <div className="flex items-center justify-between mb-5">
                 <div>
-                  <h3 className="font-semibold text-white flex items-center gap-2">
-                    <Phone className="h-4 w-4 text-emerald-400" />
+                  <h3 className="text-sm font-semibold tracking-[-0.02em] text-[#0F172A] flex items-center gap-2">
+                    <span className="p-1.5 rounded-[7px] bg-[#EFF6FF] text-[#0F294A] border border-[#DBEAFE]">
+                      <Phone className="h-3.5 w-3.5" />
+                    </span>
                     Web Call Console
                   </h3>
-                  <p className="text-xs text-slate-400 mt-0.5">
+                  <p className="text-xs text-[#64748B] mt-1">
                     Direct browser-to-agent WebRTC voice bridge
                   </p>
                 </div>
 
-                <div className="flex items-center space-x-2">
+                <div
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium capitalize ${
+                    callStatus === "active"
+                      ? "bg-[#ECFDF5] text-[#047857] border border-[#D1FAE5]"
+                      : callStatus === "connecting"
+                      ? "bg-amber-50 text-amber-700 border border-amber-200"
+                      : callStatus === "error"
+                      ? "bg-rose-50 text-rose-700 border border-rose-200"
+                      : "bg-[#EFF6FF] text-[#0F294A] border border-[#DBEAFE]"
+                  }`}
+                >
                   <span
-                    className={`inline-block w-2.5 h-2.5 rounded-full ${
+                    className={`inline-block w-1.5 h-1.5 rounded-full ${
                       callStatus === "active"
-                        ? "bg-emerald-500 animate-pulse"
+                        ? "bg-[#10B981] animate-pulse"
                         : callStatus === "connecting"
                         ? "bg-amber-500 animate-ping"
-                        : "bg-slate-600"
+                        : callStatus === "error"
+                        ? "bg-rose-500"
+                        : "bg-[#1E3A8A]"
                     }`}
                   />
-                  <span className="text-xs capitalize font-medium text-slate-300">
-                    {callStatus}
-                  </span>
+                  <span>{callStatus}</span>
                 </div>
               </div>
 
-              {/* Visualizer & Avatar Area */}
-              <div className="flex flex-col items-center justify-center py-8 bg-slate-950/60 rounded-xl border border-slate-800/80 relative overflow-hidden">
+              {/* Inner Call Stage */}
+              <div className="flex flex-col items-center justify-center py-8 px-6 bg-[#F4F7FB] rounded-[10px] border border-[#CBD5E1] relative overflow-hidden">
                 <div
-                  className={`relative flex items-center justify-center rounded-full transition-all duration-300 ${
+                  className={`relative flex items-center justify-center rounded-full transition-all duration-150 ${
                     callStatus === "active"
                       ? isSpeaking
-                        ? "w-28 h-28 bg-blue-600/30 border-2 border-blue-400 animate-pulse-glow"
-                        : "w-24 h-24 bg-indigo-600/20 border border-indigo-500/50"
-                      : "w-20 h-20 bg-slate-800/50 border border-slate-700"
+                        ? "w-24 h-24 bg-[#ECFDF5] border-2 border-[#10B981] animate-pulse-glow"
+                        : "w-20 h-20 bg-[#ECFDF5] border border-[#A7F3D0]"
+                      : "w-16 h-16 bg-[#0B1D39] border-4 border-[#DBEAFE] shadow-sm"
                   }`}
                 >
                   {callStatus === "active" ? (
                     <Volume2
-                      className={`h-10 w-10 text-blue-300 ${
+                      className={`h-8 w-8 text-[#059669] ${
                         isSpeaking ? "animate-bounce" : ""
                       }`}
                     />
                   ) : (
-                    <Phone className="h-8 w-8 text-slate-500" />
+                    <Phone className="h-6 w-6 text-blue-100" />
                   )}
                 </div>
 
                 <div className="mt-4 text-center">
-                  <h4 className="text-sm font-semibold text-white">
+                  <h4 className="text-sm font-semibold tracking-[-0.02em] text-[#0F172A]">
                     Sarah &bull; {businessName}
                   </h4>
-                  <p className="text-xs text-slate-400 mt-1">
+                  <p className="text-xs text-[#64748B] mt-1">
                     {callStatus === "active"
                       ? isSpeaking
                         ? "Agent is speaking..."
@@ -893,7 +911,7 @@ export default function DemoPage() {
                   {callStatus === "idle" || callStatus === "error" ? (
                     <button
                       onClick={handleStartCall}
-                      className="flex items-center space-x-2 bg-emerald-600 hover:bg-emerald-500 text-white font-medium py-3 px-6 rounded-full shadow-lg shadow-emerald-600/30 active:scale-95 transition-all"
+                      className="flex items-center space-x-2 bg-[#059669] hover:bg-[#047857] text-white text-sm font-medium py-2.5 px-5 rounded-[8px] shadow-sm active:scale-[0.98] transition-all duration-150"
                     >
                       <PhoneCall className="h-4 w-4" />
                       <span>Start Web Call</span>
@@ -902,23 +920,23 @@ export default function DemoPage() {
                     <>
                       <button
                         onClick={toggleMute}
-                        className={`p-3 rounded-full border transition-all ${
+                        className={`p-2.5 rounded-[8px] border transition-all duration-150 ${
                           isMuted
-                            ? "bg-amber-600/20 border-amber-500/50 text-amber-400"
-                            : "bg-slate-800 border-slate-700 text-slate-300 hover:text-white"
+                            ? "bg-amber-50 border-amber-300 text-amber-700"
+                            : "bg-white border-[#CBD5E1] text-[#0F294A] hover:bg-[#EFF6FF]"
                         }`}
                         title={isMuted ? "Unmute Microphone" : "Mute Microphone"}
                       >
                         {isMuted ? (
-                          <MicOff className="h-5 w-5" />
+                          <MicOff className="h-4 w-4" />
                         ) : (
-                          <Mic className="h-5 w-5" />
+                          <Mic className="h-4 w-4" />
                         )}
                       </button>
 
                       <button
                         onClick={handleEndCall}
-                        className="flex items-center space-x-2 bg-rose-600 hover:bg-rose-500 text-white font-medium py-3 px-6 rounded-full shadow-lg shadow-rose-600/30 active:scale-95 transition-all"
+                        className="flex items-center space-x-2 bg-rose-600 hover:bg-rose-700 text-white text-sm font-medium py-2.5 px-5 rounded-[8px] shadow-sm active:scale-[0.98] transition-all duration-150"
                       >
                         <PhoneOff className="h-4 w-4" />
                         <span>End Call</span>
@@ -928,68 +946,68 @@ export default function DemoPage() {
                 </div>
 
                 {/* Contact Details Toggle Button & Interactive Box */}
-                <div className="mt-5 w-full max-w-md">
+                <div className="mt-4 w-full max-w-md">
                   <button
                     onClick={() => setIsContactBoxOpen(!isContactBoxOpen)}
-                    className="w-full flex items-center justify-center space-x-2 py-2 px-4 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700/80 text-xs font-medium text-slate-200 transition-colors"
+                    className="w-full flex items-center justify-center space-x-2 py-2 px-4 rounded-[8px] bg-white hover:bg-[#EFF6FF]/60 border border-[#CBD5E1] hover:border-[#1E3A8A]/40 text-xs font-medium text-[#0F294A] shadow-[0_1px_2px_rgba(11,29,57,0.04)] transition-all duration-150"
                   >
-                    <Smartphone className="h-4 w-4 text-emerald-400" />
+                    <Smartphone className="h-4 w-4 text-[#1E3A8A]" />
                     <span>{isContactBoxOpen ? "Hide Contact Input" : "Input Contact Details / Phone Number"}</span>
                   </button>
 
                   {isContactBoxOpen && (
                     <form
                       onSubmit={handleSendContactDetails}
-                      className="mt-3 p-4 rounded-xl bg-slate-900 border border-blue-500/40 shadow-lg space-y-3 animate-in fade-in duration-200"
+                      className="mt-3 p-4 rounded-[10px] bg-white border border-[#CBD5E1] shadow-sm space-y-3"
                     >
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-semibold text-white flex items-center gap-1.5">
-                          <Smartphone className="h-3.5 w-3.5 text-blue-400" />
+                        <span className="text-xs font-semibold text-[#0F294A] flex items-center gap-1.5">
+                          <Smartphone className="h-3.5 w-3.5 text-[#1E3A8A]" />
                           Share Guest Phone & Details
                         </span>
                         <button
                           type="button"
                           onClick={() => setIsContactBoxOpen(false)}
-                          className="text-slate-400 hover:text-white"
+                          className="text-[#94A3B8] hover:text-[#0F172A] transition-colors duration-150"
                         >
                           <X className="h-3.5 w-3.5" />
                         </button>
                       </div>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         <div>
-                          <label className="block text-[10px] text-slate-400 mb-1">Guest Name (Optional)</label>
+                          <label className="block text-[11px] font-medium text-[#475569] mb-1">Guest Name (Optional)</label>
                           <input
                             type="text"
                             value={guestName}
                             onChange={(e) => setGuestName(e.target.value)}
                             placeholder="e.g. John Doe"
-                            className="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-blue-500"
+                            className="w-full bg-white border border-[#CBD5E1] rounded-[8px] px-2.5 py-1.5 text-xs text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#0F294A] focus:ring-2 focus:ring-[#0F294A]/15 transition-all duration-150"
                           />
                         </div>
                         <div>
-                          <label className="block text-[10px] text-slate-400 mb-1">Mobile / WhatsApp Number</label>
+                          <label className="block text-[11px] font-medium text-[#475569] mb-1">Mobile / WhatsApp Number</label>
                           <input
                             type="tel"
                             value={guestPhone}
                             onChange={(e) => setGuestPhone(e.target.value)}
                             placeholder="e.g. 0740779470"
                             required
-                            className="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-blue-500 font-mono"
+                            className="w-full bg-white border border-[#CBD5E1] rounded-[8px] px-2.5 py-1.5 text-xs text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#0F294A] focus:ring-2 focus:ring-[#0F294A]/15 font-mono transition-all duration-150"
                           />
                         </div>
                       </div>
 
                       <button
                         type="submit"
-                        className="w-full flex items-center justify-center space-x-1.5 py-2 px-3 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-medium shadow-md shadow-blue-600/20 transition-all active:scale-[0.99]"
+                        className="w-full flex items-center justify-center space-x-1.5 py-2 px-3 rounded-[8px] bg-[#0F294A] hover:bg-[#163A66] text-white text-xs font-medium shadow-sm transition-all duration-150 active:scale-[0.99]"
                       >
                         <Send className="h-3.5 w-3.5" />
                         <span>Send Details to Sarah</span>
                       </button>
 
                       {contactSubmitted && (
-                        <div className="text-[11px] text-emerald-400 flex items-center justify-center gap-1.5 bg-emerald-500/10 border border-emerald-500/20 py-1.5 rounded-lg">
+                        <div className="text-[11px] text-[#047857] flex items-center justify-center gap-1.5 bg-[#ECFDF5] border border-[#D1FAE5] py-1.5 rounded-[8px]">
                           <Check className="h-3.5 w-3.5" />
                           <span>Contact details delivered to Sarah & saved for WhatsApp!</span>
                         </div>
@@ -1001,13 +1019,15 @@ export default function DemoPage() {
             </div>
 
             {/* Real-Time Transcript Log Card */}
-            <div className="rounded-2xl bg-slate-900/90 border border-slate-800 p-6 shadow-xl flex-1 flex flex-col min-h-[340px]">
-              <div className="flex items-center justify-between mb-4 border-b border-slate-800 pb-3">
+            <div className="rounded-[12px] bg-white border border-[#E2E8F0] border-t-2 border-t-[#1E3A8A] p-6 shadow-[0_1px_3px_rgba(11,29,57,0.06)] flex-1 flex flex-col min-h-[340px]">
+              <div className="flex items-center justify-between mb-4 border-b border-[#E2E8F0] pb-3.5">
                 <div className="flex items-center space-x-2">
-                  <MessageSquare className="h-4 w-4 text-blue-400" />
-                  <h3 className="font-semibold text-white">Live Transcript</h3>
+                  <span className="p-1.5 rounded-[7px] bg-[#EFF6FF] text-[#0F294A] border border-[#DBEAFE]">
+                    <MessageSquare className="h-3.5 w-3.5" />
+                  </span>
+                  <h3 className="text-sm font-semibold tracking-[-0.02em] text-[#0F172A]">Live Transcript</h3>
                 </div>
-                <span className="text-xs text-slate-500 font-mono">
+                <span className="text-[11px] text-[#0F294A] font-mono tabular-nums bg-[#EFF6FF] border border-[#BFDBFE] px-2 py-0.5 rounded-md font-medium">
                   {transcripts.length} event
                   {transcripts.length === 1 ? "" : "s"}
                 </span>
@@ -1015,12 +1035,14 @@ export default function DemoPage() {
 
               <div className="flex-1 overflow-y-auto space-y-3 pr-2 max-h-[380px]">
                 {transcripts.length === 0 ? (
-                  <div className="h-full flex flex-col items-center justify-center text-slate-500 text-xs py-12">
-                    <MessageSquare className="h-8 w-8 mb-2 opacity-30" />
-                    <p>No conversation events yet.</p>
-                    <p className="mt-1">
+                  <div className="h-full flex flex-col items-center justify-center text-[#94A3B8] text-xs py-14">
+                    <div className="h-10 w-10 rounded-full bg-[#EFF6FF] border border-[#DBEAFE] flex items-center justify-center mb-3">
+                      <MessageSquare className="h-4 w-4 text-[#1E3A8A]" />
+                    </div>
+                    <p className="text-[#0F294A] font-medium">No conversation events yet.</p>
+                    <p className="mt-1 text-[#64748B]">
                       Click &quot;Start Web Call&quot; or dial{" "}
-                      {demoPhoneNumber} to talk.
+                      <span className="font-mono text-[#0F294A] font-medium">{demoPhoneNumber}</span> to talk.
                     </p>
                   </div>
                 ) : (
@@ -1036,22 +1058,26 @@ export default function DemoPage() {
                       }`}
                     >
                       {item.role === "system" ? (
-                        <div className="text-[11px] text-slate-500 italic bg-slate-950/60 px-3 py-1 rounded-full border border-slate-800 my-1">
+                        <div className="text-[11px] text-[#475569] bg-[#F4F7FB] px-3 py-1 rounded-full border border-[#CBD5E1] my-1">
                           {item.text} &bull; {item.time}
                         </div>
                       ) : (
                         <div
-                          className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-xs shadow-md ${
+                          className={`max-w-[85%] rounded-[12px] px-4 py-2.5 text-xs ${
                             item.role === "user"
-                              ? "bg-blue-600 text-white rounded-br-none"
-                              : "bg-slate-800 text-slate-200 border border-slate-700/80 rounded-bl-none"
+                              ? "bg-[#0B1D39] text-white rounded-br-sm shadow-sm"
+                              : "bg-[#F4F7FB] text-[#0F172A] border border-[#CBD5E1] rounded-bl-sm"
                           }`}
                         >
-                          <div className="flex items-center justify-between gap-4 mb-1 text-[10px] opacity-75">
-                            <span className="font-bold uppercase tracking-wider">
+                          <div
+                            className={`flex items-center justify-between gap-4 mb-1 text-[10px] ${
+                              item.role === "user" ? "text-blue-200" : "text-[#64748B]"
+                            }`}
+                          >
+                            <span className="font-semibold uppercase tracking-wider">
                               {item.role === "user" ? "You" : "Sarah (Concierge)"}
                             </span>
-                            <span>{item.time}</span>
+                            <span className="font-mono tabular-nums">{item.time}</span>
                           </div>
                           <p className="leading-relaxed">{item.text}</p>
                         </div>
@@ -1063,7 +1089,7 @@ export default function DemoPage() {
               </div>
 
               {/* Direct Quick Chat / Phone Input for Live Call */}
-              <form onSubmit={handleSendTextMessage} className="mt-3 pt-3 border-t border-slate-800 flex items-center gap-2">
+              <form onSubmit={handleSendTextMessage} className="mt-4 pt-3.5 border-t border-[#E2E8F0] flex items-center gap-2">
                 <input
                   type="text"
                   value={quickTextMessage}
@@ -1073,12 +1099,12 @@ export default function DemoPage() {
                       ? "Type phone number or message to Sarah (e.g. 0740779470)..."
                       : "Type message or phone number..."
                   }
-                  className="flex-1 bg-slate-950/80 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-blue-500 transition-colors"
+                  className="flex-1 bg-white border border-[#CBD5E1] rounded-[8px] px-3.5 py-2 text-xs text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#0F294A] focus:ring-2 focus:ring-[#0F294A]/15 transition-all duration-150"
                 />
                 <button
                   type="submit"
                   disabled={!quickTextMessage.trim()}
-                  className="flex items-center space-x-1.5 bg-blue-600 hover:bg-blue-500 disabled:opacity-40 text-white text-xs font-medium py-2 px-3.5 rounded-xl transition-all active:scale-95 shadow-md shadow-blue-600/20"
+                  className="flex items-center space-x-1.5 bg-[#0F294A] hover:bg-[#163A66] disabled:opacity-40 text-white text-xs font-medium py-2 px-3.5 rounded-[8px] transition-all duration-150 active:scale-95 shadow-sm"
                 >
                   <Send className="h-3.5 w-3.5" />
                   <span>Send</span>
