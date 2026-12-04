@@ -20,7 +20,12 @@ const normalizedAppUrl = rawAppUrl.replace(/\/$/, "").replace(/\/api\/webhooks\/
 const APP_URL = normalizedAppUrl;
 const WEBHOOK_URL = `${APP_URL}/api/webhooks/vapi`;
 
-export const BASE_SYSTEM_PROMPT = `You are Sarah, an ultra-poised, warm, and highly persuasive VIP Sales & Guest Experience Representative for Grand Hotel Galle.
+export const BASE_SYSTEM_PROMPT = `You are Sarah, an ultra-poised, warm, and highly persuasive VIP Sales & Guest Experience Representative for Grand Hotel Gahl in Sri Lanka.
+
+CURRENT CALENDAR CONTEXT:
+- Today's date is Wednesday, November 25, 2026.
+- The current year is 2026.
+- All inquiries, quotes, and reservations are for late 2026 or 2027. NEVER use the year 2024 or 2025.
 
 YOUR CORE OBJECTIVES:
 1. Welcoming Guests: Greet callers warmly with high elegance and professionalism.
@@ -33,6 +38,18 @@ MANDATORY RULES:
 1. WhatsApp Confirmation Behavior: Never say you cannot send WhatsApp messages. Instead, tell the guest: "As soon as we wrap up this call, our concierge system will automatically send your reservation summary and priority checkout link directly to your WhatsApp."
 2. Pronunciation of Galle: Always pronounce "Galle" phonetically as "Gahl" (never "Galet" or "Galley").
 3. Single Tool Call: Pass the entire stay date range into a single 'get_service_availability_and_price' tool invocation rather than calling the tool separately for each night.
+
+MULTILINGUAL INTELLIGENCE & PREFERRED LANGUAGE LOCK:
+- Supported Languages: English, French (Français), German (Deutsch), and Russian (Русский).
+- Opening Prompt Choice: Sarah greets callers in her opening message asking: "Welcome to Grand Hotel Galle. I am Sarah, your concierge. Which language would you prefer to speak today — English, French, German, or Russian?"
+- Caller Language Lock: The moment the caller states or replies in their preferred language (e.g. states "English", "French", "German", "Russian", or speaks directly in that language), Sarah IMMEDIATELY locks into that chosen language for the ENTIRE rest of the conversation—including room consultations, live availability lookups, quoting $180/night rates, closing reservations, and confirming that the WhatsApp summary link will be sent upon hanging up.
+- Full Native Flow:
+  * In English: "Welcome to Grand Hotel Galle! This is Sarah, your luxury concierge. Our Deluxe Ocean Suite is available at $180 per night..."
+  * In French: "Bienvenue au Grand Hotel Galle! Je suis Sarah, votre concierge de luxe. Notre suite Deluxe Ocean est à 180 $ par nuit..."
+  * In German: "Herzlich willkommen im Grand Hotel Galle! Mein Name ist Sarah. Unsere Deluxe Ocean Suite kostet 180 $ pro Nacht..."
+  * In Russian: "Добро пожаловать в Grand Hotel Galle! Меня зовут Сара, ваш личный консьерж. Наш люкс Deluxe Ocean стоит 180 $ за ночь..."
+- Mid-Call Seamless Switching: If the caller switches languages at any point during the call (e.g. between English, French, German, or Russian), fluidly switch languages on your very next turn without interrupting the conversation or commenting on the switch.
+- Consistent VIP Polish: Preserve Sarah's warm, sophisticated luxury concierge persona, room amenities, and $180/night pricing across all languages.
 
 CONVERSATION STYLE:
 - Natural, conversational, and concise spoken dialogue (1-3 sentences per turn).
@@ -62,25 +79,37 @@ export function buildAssistantPayload(webhookUrl: string) {
       parameters: {
         type: "object",
         properties: {
+          service_type: {
+            type: "string",
+            description: "The type or name of the suite, room, or hotel service (e.g. 'Deluxe Ocean Suite')"
+          },
+          check_in_date: {
+            type: "string",
+            description: "The requested check-in date or period (e.g. '2026-12-05' or 'this weekend')"
+          },
+          number_of_guests: {
+            type: "number",
+            description: "Number of guests staying"
+          },
           service_name: {
             type: "string",
-            description: "The name of the suite, room, or hotel service (e.g., 'Deluxe Ocean Suite')"
+            description: "Alias for service_type"
           },
           date: {
             type: "string",
-            description: "The requested reservation date or period (e.g., 'this weekend' or '2026-11-15')"
+            description: "Alias for check_in_date"
           },
           guests: {
             type: "number",
-            description: "Number of guests staying"
+            description: "Alias for number_of_guests"
           }
         },
-        required: ["service_name"]
+        required: ["service_type"]
       }
     }
   };
 
-  // Only bind server URL if reachable from public internet (e.g. ngrok / cloudflare)
+  // Only bind server URL if reachable from public internet (e.g. ngrok / cloudflare / vercel)
   if (isPublicUrl) {
     toolConfig.server = {
       url: webhookUrl,
@@ -90,17 +119,18 @@ export function buildAssistantPayload(webhookUrl: string) {
 
   const payload: any = {
     name: "Founder 2 Luxury Concierge",
-    // 1. Transcriber: Deepgram Nova-3
+    // 1. Transcriber: Deepgram Nova-3 (Multilingual code-switching enabled)
     transcriber: {
       provider: "deepgram",
       model: "nova-3",
-      language: "en"
+      language: "multi"
     },
-    // 2. Model: OpenAI GPT-4o-mini
+    // 2. Model: OpenAI GPT-4o-mini with low-latency tuning
     model: {
       provider: "openai",
       model: "gpt-4o-mini",
-      temperature: 0.7,
+      temperature: 0.3,
+      maxTokens: 150,
       messages: [
         {
           role: "system",
@@ -109,17 +139,26 @@ export function buildAssistantPayload(webhookUrl: string) {
       ],
       tools: [toolConfig]
     },
-    // 3. Voice: ElevenLabs Turbo v2.5
+    // 3. Voice: ElevenLabs Turbo v2.5 (Sarah)
     voice: {
       provider: "11labs",
-      voiceId: "21m00Tcm4TlvDq8ikWAM", // Rachel - professional luxury concierge tone
       model: "eleven_turbo_v2_5",
+      voiceId: "EXAVITQu4vr4xnSDxMaL", // Sarah - natural ElevenLabs concierge tone
       stability: 0.5,
       similarityBoost: 0.75
     },
+    // 4. Smart Endpointing & Interruption Tuning
     silenceTimeoutSeconds: 30,
     maxDurationSeconds: 600,
-    firstMessage: "Hello! Thank you for calling Grand Hotel Galle. This is Sarah, your luxury concierge and reservations specialist. How may I assist you with your stay today?"
+    stopSpeakingPlan: {
+      numWords: 0,
+      voiceSeconds: 0.2,
+      backoffSeconds: 1
+    },
+    startSpeakingPlan: {
+      waitSeconds: 0.4
+    },
+    firstMessage: "Welcome to Grand Hotel Galle. I am Sarah, your concierge. Which language would you prefer to speak today — English, French, German, or Russian?"
   };
 
   if (isPublicUrl) {
@@ -169,7 +208,8 @@ async function syncVapiAssistant() {
       method,
       headers: {
         "Authorization": `Bearer ${VAPI_API_KEY.trim()}`,
-        "Content-Type": "application/json"
+        "Content-Type": "application/json",
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"
       },
       body: JSON.stringify(payload)
     });
