@@ -10,12 +10,20 @@ if (fs.existsSync(envLocalPath)) {
   dotenv.config();
 }
 
-const VAPI_API_KEY = process.env.VAPI_API_KEY;
-const EXISTING_ASSISTANT_ID = process.env.NEXT_PUBLIC_VAPI_ASSISTANT_ID;
+const VAPI_API_KEY = process.env.VAPI_API_KEY?.trim().replace(/^["']+|["']+$/g, "").trim();
+const EXISTING_ASSISTANT_ID = process.env.NEXT_PUBLIC_VAPI_ASSISTANT_ID?.trim().replace(/^["']+|["']+$/g, "").trim();
+const CLEANED_WEBHOOK_SECRET = (process.env.VAPI_WEBHOOK_SECRET || "")
+  .trim()
+  .replace(/^["']+|["']+$/g, "")
+  .trim();
 
-// Support URL passed as CLI argument (e.g. npx tsx scripts/sync-vapi-assistant.ts https://xyz.ngrok-free.app)
+// Default production webhook target (Founder 1 backend); override only via explicit CLI arg or VAPI_WEBHOOK_URL
 const cliArgUrl = process.argv[2];
-const rawAppUrl = (cliArgUrl || process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000").trim();
+const rawAppUrl = (
+  cliArgUrl ||
+  process.env.VAPI_WEBHOOK_URL ||
+  "https://nexvopay.site"
+).trim();
 const normalizedAppUrl = rawAppUrl.replace(/\/$/, "").replace(/\/api\/webhooks\/vapi$/, "");
 const APP_URL = normalizedAppUrl;
 const WEBHOOK_URL = `${APP_URL}/api/webhooks/vapi`;
@@ -75,47 +83,19 @@ export function buildAssistantPayload(webhookUrl: string) {
     ],
     function: {
       name: "get_service_availability_and_price",
-      description: "Check live room/service availability and pricing for a specified date and guest count.",
+      description: "Check live room/service availability and pricing for a requested service or suite.",
       parameters: {
         type: "object",
         properties: {
           service_type: {
             type: "string",
             description: "The type or name of the suite, room, or hotel service (e.g. 'Deluxe Ocean Suite')"
-          },
-          check_in_date: {
-            type: "string",
-            description: "The requested check-in date or period (e.g. '2026-12-05' or 'this weekend')"
-          },
-          number_of_guests: {
-            type: "number",
-            description: "Number of guests staying"
-          },
-          service_name: {
-            type: "string",
-            description: "Alias for service_type"
-          },
-          date: {
-            type: "string",
-            description: "Alias for check_in_date"
-          },
-          guests: {
-            type: "number",
-            description: "Alias for number_of_guests"
           }
         },
         required: ["service_type"]
       }
     }
   };
-
-  // Only bind server URL if reachable from public internet (e.g. ngrok / cloudflare / vercel)
-  if (isPublicUrl) {
-    toolConfig.server = {
-      url: webhookUrl,
-      ...(process.env.VAPI_WEBHOOK_SECRET ? { secret: process.env.VAPI_WEBHOOK_SECRET } : {})
-    };
-  }
 
   const payload: any = {
     name: "Founder 2 Luxury Concierge",
@@ -162,11 +142,22 @@ export function buildAssistantPayload(webhookUrl: string) {
   };
 
   if (isPublicUrl) {
+    payload.server = {
+      url: webhookUrl,
+      ...(CLEANED_WEBHOOK_SECRET
+        ? {
+            secret: CLEANED_WEBHOOK_SECRET,
+            headers: {
+              "x-vapi-secret": CLEANED_WEBHOOK_SECRET
+            }
+          }
+        : {})
+    };
     payload.serverUrl = webhookUrl;
-    if (process.env.VAPI_WEBHOOK_SECRET) {
-      payload.serverUrlSecret = process.env.VAPI_WEBHOOK_SECRET;
+    if (CLEANED_WEBHOOK_SECRET) {
+      payload.serverUrlSecret = CLEANED_WEBHOOK_SECRET;
     }
-    payload.serverMessages = ["tool-calls", "end-of-call-report", "status-update"];
+    payload.serverMessages = ["tool-calls", "end-of-call-report"];
   }
 
   return payload;
