@@ -65,13 +65,13 @@ export default function DemoPage() {
 
   // Vapi Credentials State
   const [publicKey, setPublicKey] = useState(
-    process.env.NEXT_PUBLIC_VAPI_PUBLIC_KEY || "5d5e9bbf-f7b6-4dbb-8d4e-b51a8e801df1"
+    process.env.NEXT_PUBLIC_VAPI_PUBLIC_KEY || "28ecb20d-7288-4a0a-b548-acd656e9ba93"
   );
   const [assistantId, setAssistantId] = useState(
-    process.env.NEXT_PUBLIC_VAPI_ASSISTANT_ID || "66240553-bb8d-449c-a78b-5406f6fc3940"
+    process.env.NEXT_PUBLIC_VAPI_ASSISTANT_ID || "21dbcd46-42c4-47b7-bbf6-e31f4e65128b"
   );
   const demoPhoneNumber =
-    process.env.NEXT_PUBLIC_DEMO_PHONE_NUMBER || "+17124815055";
+    process.env.NEXT_PUBLIC_DEMO_PHONE_NUMBER || "+19106369068";
 
   // Call & UI State
   const [isSyncing, setIsSyncing] = useState(false);
