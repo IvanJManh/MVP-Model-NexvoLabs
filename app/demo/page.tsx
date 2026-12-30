@@ -445,10 +445,10 @@ export default function DemoPage() {
           },
           voice: {
             provider: "11labs",
-            voiceId: "21m00Tcm4TlvDq8ikWAM",
+            voiceId: "EXAVITQu4vr4xnSDxMaL",
             model: "eleven_turbo_v2_5",
           },
-          firstMessage: `Hello! Thank you for calling ${businessName}. This is Sarah, your luxury concierge and reservations specialist. How may I assist you with your stay today?`,
+          firstMessage: `Welcome${businessName ? ` to ${businessName}` : ""}! I am Sarah, your concierge. Which language would you prefer to speak today — ${selectedLanguages.join(", ")}?`,
         });
       }
     } catch (err: any) {

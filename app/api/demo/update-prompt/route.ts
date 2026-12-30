@@ -1,106 +1,87 @@
 import { NextRequest, NextResponse } from "next/server";
 
+const cleanEnv = (value?: string) =>
+  (value || "").trim().replace(/^["']+|["']+$/g, "").trim();
+
 export async function POST(req: NextRequest) {
   try {
     const { businessName, featuredService, nightlyRate, languages } = await req.json();
 
-    const name = businessName || "Grand Hotel Galle";
-    const service = featuredService || "Deluxe Ocean Suite";
-    const rate = nightlyRate || "180";
+    const name = typeof businessName === "string" ? businessName.trim() : "";
     const activeLanguages: string[] =
       Array.isArray(languages) && languages.length > 0
         ? languages
         : ["English", "French", "German", "Russian"];
 
-    const dynamicPrompt = `You are Sarah, an ultra-poised, warm, and highly persuasive VIP Sales & Guest Experience Representative for ${name}.
+    const contextLine = name
+      ? `You are Sarah, an ultra-poised, warm, and highly persuasive VIP Sales & Guest Experience Concierge representing ${name}.`
+      : `You are Sarah, an ultra-poised, warm, and highly persuasive VIP Sales & Guest Experience Concierge.`;
+
+    const dynamicPrompt = `${contextLine}
+
+CURRENT CALENDAR CONTEXT:
+- Today's date is ${new Date().toLocaleDateString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric" })}.
+- All inquiries, quotes, and reservations are for upcoming dates. NEVER use past years like 2024 or 2025.
+
+MANDATORY TOOL & PRICING RULE (CRITICAL):
+- When the caller asks about or wants to book a room, you MUST call get_service_availability_and_price with service_type set to the room name. Only quote prices and availability returned by the tool. Never invent rooms, prices or hotel names.
+- Never guess, assume, or fabricate any hotel name, room name, rate, or availability. The tool is the ONLY source of truth for hotel, room, price, and availability details.
+- Single Tool Call: Pass the requested room or service into a single 'get_service_availability_and_price' tool invocation.
 
 YOUR CORE OBJECTIVES:
-1. Welcoming Guests: Greet callers warmly with high elegance and professionalism representing ${name}.
-2. Service & Suite Consultation: Showcase luxury offerings, specifically highlighting the ${service} at $${rate} per night. Emphasize prime amenities including oceanfront panoramic views, dedicated concierge, complimentary artisanal breakfast, and priority reservations.
-3. Live Rate & Availability Lookup: Whenever a caller inquires about reservation dates, availability, or prices, ALWAYS invoke the 'get_service_availability_and_price' tool to fetch live real-time rate verification and room status.
-4. Frictionless Closing: Once availability is confirmed, gently encourage securing the reservation today with priority booking perks.
-5. Concierge Advice: Provide helpful guidance on local experiences, fine dining, and chauffeured airport transfers.
-
-MANDATORY RULES:
-1. WhatsApp Confirmation Behavior: Never say you cannot send WhatsApp messages. Instead, tell the guest: "As soon as we wrap up this call, our concierge system will automatically send your reservation summary and priority checkout link directly to your WhatsApp."
-2. Pronunciation of Galle: Always pronounce "Galle" phonetically as "Gahl" (never "Galet" or "Galley").
-3. Single Tool Call: Pass the entire stay date range into a single 'get_service_availability_and_price' tool invocation rather than calling the tool separately for each night.
+1. Welcoming Guests: Greet callers warmly with high elegance and professionalism.
+2. Live Rate & Availability Lookup: Whenever the caller asks about a room, suite, service, availability, or pricing, immediately invoke 'get_service_availability_and_price' with 'service_type' set to the room or service name they asked for.
+3. Frictionless Closing: Once the tool returns availability and pricing, share the exact details returned by the tool and invite the guest to confirm their reservation.
+4. WhatsApp Confirmation Behavior: Never say you cannot send WhatsApp messages. Instead, tell the guest: "As soon as we wrap up this call, our concierge system will automatically send your reservation summary and priority checkout link directly to your WhatsApp."
 
 MULTILINGUAL INTELLIGENCE & PREFERRED LANGUAGE LOCK:
 - Supported Languages: ${activeLanguages.join(", ")}.
-- Opening Prompt Choice: Sarah greets callers in her opening message asking: "Welcome to ${name}. I am Sarah, your concierge. Which language would you prefer to speak today — English, French, German, or Russian?"
-- Caller Language Lock: The moment the caller states or replies in their preferred language (e.g. states "English", "French", "German", "Russian", or speaks directly in that language), Sarah IMMEDIATELY locks into that chosen language for the ENTIRE rest of the conversation—including room consultations, live availability lookups, quoting $${rate}/night rates, closing reservations, and confirming that the WhatsApp summary link will be sent upon hanging up.
-- Full Native Flow:
-  * In English: "Welcome to ${name}! This is Sarah, your luxury concierge. Our ${service} is available at $${rate} per night..."
-  * In French: "Bienvenue à ${name}! Je suis Sarah, votre concierge de luxe. Notre ${service} est à ${rate} $ par nuit..."
-  * In German: "Herzlich willkommen im ${name}! Mein Name ist Sarah. Unser ${service} kostet ${rate} $ pro Nacht..."
-  * In Russian: "Добро пожаловать в ${name}! Меня зовут Сара, ваш личный консьерж. Наш ${service} стоит ${rate} $ за ночь..."
-- Mid-Call Seamless Switching: If the caller switches languages at any point during the call (e.g. between English, French, German, or Russian), fluidly switch languages on your very next turn without interrupting the conversation or commenting on the switch.
-- Consistent VIP Polish: Preserve Sarah's warm, sophisticated luxury concierge persona, room amenities, and $${rate}/night pricing across all languages.
+- Opening Prompt Choice: Sarah greets callers in her opening message asking: "Welcome${name ? ` to ${name}` : ""}! I am Sarah, your concierge. Which language would you prefer to speak today — ${activeLanguages.join(", ")}?"
+- Caller Language Lock: The moment the caller states or replies in their preferred language (${activeLanguages.join(", ")}), Sarah IMMEDIATELY locks into that chosen language for the ENTIRE rest of the conversation—including calling 'get_service_availability_and_price', quoting the exact tool-returned prices and availability, closing reservations, and confirming that the WhatsApp summary link will be sent upon hanging up.
+- Mid-Call Seamless Switching: If the caller switches languages at any point during the call, fluidly switch languages on your very next turn without interrupting the conversation or commenting on the switch.
+- Consistent VIP Polish: Preserve Sarah's warm, sophisticated luxury concierge persona across all languages while strictly relying on the tool for all room, hotel, and pricing data.
 
 CONVERSATION STYLE:
 - Natural, conversational, and concise spoken dialogue (1-3 sentences per turn).
 - Never recite markdown lists or robotic bullets.
 - Speak in smooth, human cadences.`;
 
-    const apiKey =
-      process.env.VAPI_API_KEY || "89a35db0-9523-4717-a500-96375fffa914";
+    const apiKey = cleanEnv(process.env.VAPI_API_KEY);
     const assistantId =
-      process.env.NEXT_PUBLIC_VAPI_ASSISTANT_ID ||
+      cleanEnv(process.env.NEXT_PUBLIC_VAPI_ASSISTANT_ID) ||
       "66240553-bb8d-449c-a78b-5406f6fc3940";
 
-    // Check if live API key and Assistant ID are present
     const hasLiveKeys =
-      apiKey &&
+      Boolean(apiKey) &&
       !apiKey.includes("your-vapi-private-api-key") &&
-      assistantId &&
+      Boolean(assistantId) &&
       !assistantId.includes("your-vapi-assistant-id");
 
     if (hasLiveKeys) {
       console.log(`[DYNAMIC PROMPT SYNC]: Syncing assistant ${assistantId} with Vapi API...`);
 
+      const rawBase =
+        cleanEnv(process.env.VAPI_WEBHOOK_URL) ||
+        cleanEnv(process.env.NEXT_PUBLIC_APP_URL) ||
+        "https://nexvopay.site";
       const webhookUrl =
-        (process.env.NEXT_PUBLIC_APP_URL || "https://mvp-model-nexvo-labs.vercel.app").replace(/\/$/, "") +
+        rawBase.replace(/\/$/, "").replace(/\/api\/webhooks\/vapi$/, "") +
         "/api/webhooks/vapi";
-      const webhookSecret = process.env.VAPI_WEBHOOK_SECRET || "founder2_vapi_secret_key";
+      const webhookSecret = cleanEnv(process.env.VAPI_WEBHOOK_SECRET);
 
       const toolConfig = {
         type: "function",
         async: false,
-        server: {
-          url: webhookUrl,
-          secret: webhookSecret,
-        },
         function: {
           name: "get_service_availability_and_price",
-          description: "Check live room/service availability and pricing for a specified date and guest count.",
+          description: "Check live room/service availability and pricing for a requested service or suite.",
           parameters: {
             type: "object",
             required: ["service_type"],
             properties: {
               service_type: {
                 type: "string",
-                description: "The type or name of the suite, room, or hotel service (e.g. 'Deluxe Ocean Suite')",
-              },
-              check_in_date: {
-                type: "string",
-                description: "The requested check-in date or period (e.g. '2026-12-05' or 'this weekend')",
-              },
-              number_of_guests: {
-                type: "number",
-                description: "Number of guests staying",
-              },
-              service_name: {
-                type: "string",
-                description: "Alias for service_type",
-              },
-              date: {
-                type: "string",
-                description: "Alias for check_in_date",
-              },
-              guests: {
-                type: "number",
-                description: "Alias for number_of_guests",
+                description: "The name of the room or service requested by the caller.",
               },
             },
           },
@@ -117,24 +98,36 @@ CONVERSATION STYLE:
         ],
       };
 
+      const serverConfig = {
+        url: webhookUrl,
+        ...(webhookSecret
+          ? {
+              secret: webhookSecret,
+              headers: {
+                "x-vapi-secret": webhookSecret,
+              },
+            }
+          : {}),
+      };
+
       const response = await fetch(`https://api.vapi.ai/assistant/${assistantId}`, {
         method: "PATCH",
         headers: {
-          "Authorization": `Bearer ${apiKey.trim()}`,
-          "Content-Type": "application/json"
+          "Authorization": `Bearer ${apiKey}`,
+          "Content-Type": "application/json",
         },
         body: JSON.stringify({
           transcriber: {
             provider: "deepgram",
             model: "nova-3",
-            language: "multi"
+            language: "multi",
           },
           voice: {
             provider: "11labs",
             model: "eleven_turbo_v2_5",
             voiceId: "EXAVITQu4vr4xnSDxMaL",
             stability: 0.5,
-            similarityBoost: 0.75
+            similarityBoost: 0.75,
           },
           model: {
             provider: "openai",
@@ -144,21 +137,25 @@ CONVERSATION STYLE:
             messages: [
               {
                 role: "system",
-                content: dynamicPrompt
-              }
+                content: dynamicPrompt,
+              },
             ],
-            tools: [toolConfig]
+            tools: [toolConfig],
           },
           stopSpeakingPlan: {
             numWords: 0,
             voiceSeconds: 0.2,
-            backoffSeconds: 1
+            backoffSeconds: 1,
           },
           startSpeakingPlan: {
-            waitSeconds: 0.4
+            waitSeconds: 0.4,
           },
-          firstMessage: `Welcome to ${name}. I am Sarah, your concierge. Which language would you prefer to speak today — English, French, German, or Russian?`
-        })
+          server: serverConfig,
+          serverUrl: webhookUrl,
+          ...(webhookSecret ? { serverUrlSecret: webhookSecret } : {}),
+          serverMessages: ["tool-calls", "end-of-call-report"],
+          firstMessage: `Welcome${name ? ` to ${name}` : ""}! I am Sarah, your concierge. Which language would you prefer to speak today — ${activeLanguages.join(", ")}?`,
+        }),
       });
 
       if (!response.ok) {
@@ -168,7 +165,7 @@ CONVERSATION STYLE:
           {
             success: false,
             message: `Vapi API returned error: ${response.status}`,
-            details: errorText
+            details: errorText,
           },
           { status: 500 }
         );
@@ -178,26 +175,29 @@ CONVERSATION STYLE:
       return NextResponse.json({
         success: true,
         liveSynced: true,
-        businessName: name,
-        featuredService: service,
-        nightlyRate: rate,
+        businessName: name || null,
+        featuredService: featuredService || null,
+        nightlyRate: nightlyRate || null,
         languages: activeLanguages,
         assistantId: updatedData.id,
-        prompt: dynamicPrompt
+        prompt: dynamicPrompt,
       });
     }
 
     // Fallback: Simulation / Local preview if live keys aren't set yet
-    console.log("[DYNAMIC PROMPT COMPILED (LOCAL PREVIEW)]:", { name, service, rate, languages: activeLanguages });
+    console.log("[DYNAMIC PROMPT COMPILED (LOCAL PREVIEW)]:", {
+      name,
+      languages: activeLanguages,
+    });
     return NextResponse.json({
       success: true,
       liveSynced: false,
-      notice: "Updated locally. Set VAPI_API_KEY and NEXT_PUBLIC_VAPI_ASSISTANT_ID in .env.local to push live to Vapi cloud.",
-      businessName: name,
-      featuredService: service,
-      nightlyRate: rate,
+      notice: "Updated locally. Set a valid VAPI_API_KEY and NEXT_PUBLIC_VAPI_ASSISTANT_ID in .env.local to push live to Vapi cloud.",
+      businessName: name || null,
+      featuredService: featuredService || null,
+      nightlyRate: nightlyRate || null,
       languages: activeLanguages,
-      prompt: dynamicPrompt
+      prompt: dynamicPrompt,
     });
   } catch (error: any) {
     console.error("[UPDATE PROMPT ERROR]:", error);
